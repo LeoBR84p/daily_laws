@@ -45,6 +45,12 @@ _ORGAO_RE = re.compile(r"[ÓO]rg[ãa]o\s*:\s*([^\n<\|]+)", re.IGNORECASE)
 _SECAO_RE = re.compile(r"Se[cç][aã]o\s+\d+", re.IGNORECASE)
 _EDICAO_RE = re.compile(r"Edi[cç][aã]o\s+N", re.IGNORECASE)
 
+# Navigation / breadcrumb labels that should never be used as article titles
+_NAV_LABELS = re.compile(
+    r"caminho\s+d[ae]\s+navega[cç][aã]o|breadcrumb|ir\s+para",
+    re.IGNORECASE,
+)
+
 
 # ---------------------------------------------------------------------------
 # Helper: extract entity / sub_entity from Órgão string
@@ -342,7 +348,11 @@ class DouScraper:
         entity, sub_entity = self._extract_orgao(soup, entity_hint, sub_hint)
 
         # ---- Article title: listing title is authoritative; page extraction is fallback ----
-        page_title = title or self._extract_title(soup) or "Sem título"
+        # Guard: if listing gave a navigation label, extract from the page instead
+        if title and not _NAV_LABELS.search(title):
+            page_title = title
+        else:
+            page_title = self._extract_title(soup) or "Sem título"
 
         # ---- Main content HTML ----
         content_html = self._extract_content_html(soup)
@@ -522,6 +532,8 @@ def _parse_all_article_links(
         title = a_tag.get_text(strip=True)
         if not title or not href:
             continue
+        if _NAV_LABELS.search(title):
+            continue
         full_url = href if href.startswith("http") else _BASE + href
         if full_url not in seen:
             entity, sub_entity = _entity_from_context(heading)
@@ -529,10 +541,6 @@ def _parse_all_article_links(
 
     # Pass 2: pick up any remaining links not found in headings,
     # skipping navigation/breadcrumb labels.
-    _NAV_LABELS = re.compile(
-        r"caminho\s+da\s+navega[cç][aã]o|breadcrumb|ir\s+para",
-        re.IGNORECASE,
-    )
     for a_tag in soup.find_all("a", href=link_re):
         href = str(a_tag.get("href", ""))
         title = a_tag.get_text(strip=True)
