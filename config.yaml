@@ -1,0 +1,80 @@
+site:
+  base_url: "https://www.in.gov.br/leiturajornal"
+  default_section: "dou1"
+  max_pages: ~          # null = all pages; integer = limit (e.g. 2)
+
+browser:
+  headless: true
+  timeout_ms: 30000
+  slow_mo_ms: 0
+  delay_between_requests_ms: 300     # polite delay between article fetches (per worker)
+  workers: 15                        # parallel article-page workers
+  max_retries: 3
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+
+output:
+  parquet_path: "data/daily_laws.parquet"
+
+nlp:
+  spacy_model: "pt_core_news_sm"
+  lemmatize: true
+
+# Words removed from markdown_rich in addition to NLTK stopwords
+common_words:
+  - publicado
+  - diario
+  - oficial
+  - uniao
+  - federal
+  - republica
+  - brasileira
+  - brasil
+  - pagina
+  - edicao
+  - secao
+  - numero
+  - hora
+  - presente
+  - portaria
+  - resolucao
+  - instrucao
+  - normativa
+  - decreto
+  - lei
+  - medida
+  - provisoria
+  - artigo
+  - paragrafo
+  - inciso
+  - alinea
+  - capitulo
+  - caput
+  - janeiro
+  - fevereiro
+  - marco
+  - abril
+  - maio
+  - junho
+  - julho
+  - agosto
+  - setembro
+  - outubro
+  - novembro
+  - dezembro
+  - titulo
+  - ministro
+  - secretario
+  - presidente
+  - governo
+  - estado
+  - brasilia
+  - despacho
+  - dou
+  - imprensa
+  - nacional
+  - jornal
+  - conteudo
+  - substitui
+  - certificada
+  - versao
+  - este

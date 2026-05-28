@@ -1,0 +1,110 @@
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.pyo
+*.pyw
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+wheels/
+sdist/
+develop-eggs/
+.eggs/
+lib/
+lib64/
+parts/
+var/
+MANIFEST
+
+# ── Virtual environments ───────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env
+.python-version          # kept only locally; uv manages this
+
+# ── uv ────────────────────────────────────────────────────────
+# uv.lock is intentionally committed; exclude nothing else
+
+# ── Data / output ─────────────────────────────────────────────
+data/
+*.parquet
+*.csv
+*.json.gz
+
+# ── Jupyter ───────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+# Keep notebooks themselves committed; ignore only checkpoint dirs
+
+# ── spaCy / NLP model downloads ───────────────────────────────
+models/
+*.npz
+
+# ── Playwright ────────────────────────────────────────────────
+playwright-report/
+test-results/
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+*.log.*
+logs/
+
+# ── OS artifacts ──────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ── IDE / editor ──────────────────────────────────────────────
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.swp
+*.swo
+*~
+
+# ── Secrets / credentials ─────────────────────────────────────
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.yml
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ── Coverage / testing ────────────────────────────────────────
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+
+# ── mypy / type checkers ──────────────────────────────────────
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyright/
+pyrightconfig.json
+
+# ── Distribution / packaging ──────────────────────────────────
+*.tar.gz
+*.zip
+*.whl
