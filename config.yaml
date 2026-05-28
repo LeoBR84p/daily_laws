@@ -70,6 +70,7 @@ common_words:
   - presidente
   - governo
   - estado
+  - brasil
   - brasilia
   - despacho
   - dou
@@ -81,6 +82,12 @@ common_words:
   - certificada
   - versao
   - este
+  - transporte
+  # advérbios
+  - todo
+  - cujo
+  - sempre
+  - nunca
   # preposições e contrações
   - de
   - em
@@ -232,7 +239,6 @@ common_words:
   - publicacao
   - uso
   - data
-  - atribuicao
   - vigor
   - entrar
   - ter
@@ -241,7 +247,6 @@ common_words:
   - dia
   - disposto
   - recurso
-  - ltda
   - constar
   - considerar
   - unico
@@ -278,14 +283,12 @@ common_words:
   - real
   - reuniao
   - auto
-  - tratar
   - ministerio
   - regional
   - grande
   - especial
   - agencia
   - estabelecer
-  - autorizacao
   - resultado
   - mf
   - forma
@@ -343,8 +346,54 @@ common_words:
   - area
   - respectivamente
   - fonte
+  - referir
+  - solicitacao
+  - apresentar
+  - pagar
+  - outro
+  - contar
+  - pessoa
+  - ano
+  - incentivo
+  - inscrita
+  - cada
+  - endereco
+  - virtual
+  - reforma
+  - tribunal
+  - substituto
+  - respectivo
+  - pensao
+  - plenario
+  - pensionista
+  - demais
+  - sitio
+  - local
+  - quadrimestre
+  - edital
+  - energetico
+  - assunto
+  - patronal
+  - demissao
+  - aposentadoria
+  - pequeno
+  - mg
+  - codigo
+  - medico
+  - veterinario
+  - crmv
+  - casa
+  - presidencia
+  - veto
+  - parcial
+  - congresso
   # nomes próprios comuns (e.g. ministros, presidentes, cidades)
   - jose
+  - antonio
+  - maria
+  - costa
+  - alencar
+  - carvalho
   - paulo
   - carlos
   - oliveira
@@ -353,9 +402,39 @@ common_words:
   - santo
   - ribeiro
   - maria
+  - silva
+  - inacio
+  - luis
+  - luiz
+  - lula
+  - souza
+  - sousa
+  - filho
+  - neto
+  - luciano
+  - Lidiane
+  - gomes
+  - gois
   # números
   - cinco
   - mil
   - dois
+  - tres
   - quatro
   - trinta
+  - centavo
+  - dez
+  # estados
+  - mato
+  - grosso
+  - norte
+  - sul
+  - rj
+  - mg
+  # orgaos específicos
+  - seppi
+  - sfa
+  - mt
+  - Ministerio
+  - mapa
+  - Secretaria
