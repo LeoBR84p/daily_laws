@@ -17,8 +17,6 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Optional
-
 from typing import Any
 
 import pandas as pd
@@ -64,7 +62,7 @@ class ParquetStorage:
         if not records:
             return {"inserted": 0, "updated": 0, "total": 0}  # type: ignore[return-value]
 
-        new_df = pd.DataFrame([r.to_dict() for r in records])
+        new_df = pd.DataFrame([r.to_dict() for r in records])  # type: ignore[arg-type]
         new_df["sub_entity"] = new_df["sub_entity"].astype("object")  # keep nullable
 
         if self.path.exists():
@@ -84,7 +82,7 @@ class ParquetStorage:
             stats = {"inserted": len(combined), "updated": 0, "total": len(combined)}
 
         table = pa.Table.from_pandas(combined, schema=_SCHEMA, preserve_index=False)
-        pq.write_table(table, self.path, compression="snappy")
+        pq.write_table(table, self.path, compression="snappy")  # type: ignore[no-untyped-call]
         logger.info("Parquet saved → %s  %s", self.path, stats)
         return stats
 

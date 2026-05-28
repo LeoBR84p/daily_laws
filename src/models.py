@@ -16,7 +16,7 @@ class ArticleRecord:
     markdown_raw: str    # Full article content converted to Markdown
     markdown_rich: str   # Cleaned / normalised bag-of-words for NLP
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, str | None]:
         return {
             "uuid": self.uuid,
             "date": self.date,

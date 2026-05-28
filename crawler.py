@@ -19,9 +19,11 @@ import logging
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 import yaml
 
+from src.models import ArticleRecord
 from src.scraper import DouScraper
 from src.storage import ParquetStorage
 
@@ -43,7 +45,7 @@ _DATE_RE = re.compile(r"^\d{2}-\d{2}-\d{4}$")
 # Config
 # ---------------------------------------------------------------------------
 
-def load_config(path: str = "config.yaml") -> dict:
+def load_config(path: str = "config.yaml") -> dict[str, Any]:
     cfg_path = Path(path)
     if not cfg_path.exists():
         logger.error("Config file not found: %s", path)
@@ -97,10 +99,10 @@ async def run(date_str: str, config_path: str = "config.yaml") -> tuple[int, dic
 
 def _print_summary(
     date_str: str,
-    records: list,
-    stats: dict,
-    day_stats: dict,
-    config: dict,
+    records: list[ArticleRecord],
+    stats: dict[str, int],
+    day_stats: dict[str, Any],
+    config: dict[str, Any],
 ) -> None:
     width = 60
     print("\n" + "=" * width)

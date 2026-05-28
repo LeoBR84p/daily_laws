@@ -26,10 +26,10 @@ import html
 import logging
 import re
 import unicodedata
-from typing import Optional
+from typing import Any, Optional
 
 import html2text
-import nltk
+import nltk  # type: ignore[import-untyped]
 
 logger = logging.getLogger(__name__)
 
@@ -122,7 +122,7 @@ def _ensure_nltk_resources() -> None:
 class MarkdownCleaner:
     """Converts raw HTML → markdown_raw and markdown_raw → markdown_rich."""
 
-    def __init__(self, config: dict) -> None:
+    def __init__(self, config: dict[str, Any]) -> None:
         self.config = config
         self.nlp_cfg = config.get("nlp", {})
         self.common_words: set[str] = set(config.get("common_words", []))
@@ -199,11 +199,15 @@ class MarkdownCleaner:
         nlp = self._get_nlp()
         if nlp is not None:
             doc = nlp(text)
-            tokens: list[str] = [
-                tok.lemma_
-                for tok in doc
-                if not tok.is_space and not tok.is_punct and tok.lemma_.strip()
-            ]
+            tokens: list[str] = []
+            for tok in doc:
+                if tok.is_space or tok.is_punct or not tok.lemma_.strip():
+                    continue
+                # spaCy PT returns space-joined lemmas for contractions
+                # e.g. "do" → "de o", "no" → "em o" — split them
+                for sub in tok.lemma_.split():
+                    if sub.strip():
+                        tokens.append(sub)
         else:
             tokens = re.findall(r"\b\w+\b", text)
 
@@ -263,7 +267,7 @@ class MarkdownCleaner:
     def _stopwords(self) -> set[str]:
         if self._stopwords_cache is None:
             try:
-                from nltk.corpus import stopwords  # noqa: PLC0415
+                from nltk.corpus import stopwords  # type: ignore[import-untyped]  # noqa: PLC0415
 
                 pt_sw = set(stopwords.words("portuguese"))
             except Exception:
